@@ -3,7 +3,7 @@ context:
   version: "0.9.11"
 
 package:
-  name: ${{ name }}
+  name: eyed3
   version: ${{ version }}
 
 source:
@@ -41,7 +41,9 @@ tests:
       imports:
         - eyed3
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   homepage: https://github.com/nicfit/eyeD3
