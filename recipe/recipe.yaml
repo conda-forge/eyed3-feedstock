@@ -1,15 +1,14 @@
 context:
   name: eyed3
-  version: "0.9.8"
-  python_min: '3.9'
+  version: "0.9.11"
 
 package:
-  name: ${{ name|lower }}
+  name: eyed3
   version: ${{ version }}
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/${{ name }}-${{ version }}.tar.gz
-  sha256: a296ef47d8d5a5b5d7b518c113e650c7db6e47633b31a9ca81453cd48faf9803
+  sha256: da84a1a1998090a2fbb2fa5b396b97530b12093e537174f83121bd713a7df827
 
 build:
   noarch: python
@@ -23,17 +22,17 @@ requirements:
   host:
     - python ${{ python_min }}.*
     - pip
-    - poetry >=0.12
+    - setuptools
+    - wheel
   run:
     - python >=${{ python_min }}
-    - filetype >=1.0.7,<2
-    - deprecation >=2.1.0,<3
-    - coverage >=5.3.1,<6
+    - filetype >=1.2.0
+    - deprecation >=2.1.0
   run_constraints:
-    - ruamel.yaml >=0.16.12,<0.17
-    - pillow >=8.0.1,<10
-    - pylast >=4,<5
-    - requests >=2.25.0,<3
+    - pyyaml >=6.0.2
+    - pillow >=11.3.0
+    - pylast >=5.5.0
+    - requests >=2.32.4
 
 tests:
   - script:
@@ -42,7 +41,9 @@ tests:
       imports:
         - eyed3
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
 
 about:
   homepage: https://github.com/nicfit/eyeD3
